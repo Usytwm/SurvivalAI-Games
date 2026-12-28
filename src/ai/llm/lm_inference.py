@@ -2,6 +2,8 @@ import google.generativeai as genai
 import os
 import re
 
+from dotenv import load_dotenv
+
 
 class LLMInterface:
     """
@@ -13,10 +15,15 @@ class LLMInterface:
         self.connect()
 
     def connect(self) -> bool:
+        """Inicializa la clase y configura la API"""
+        load_dotenv()
+        api_key = os.environ.get("API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "Falta API_KEY: copia .env.example a .env y pon tu clave"
+            )
         try:
-            """Inicializa la clase y configura la API"""
-            os.environ["API_KEY"] = "AIzaSyAmJMgn4TofXhoMAuojBYoATYyjTSKxheo"
-            genai.configure(api_key=os.environ["API_KEY"])
+            genai.configure(api_key=api_key)
             self.model = genai.GenerativeModel("gemini-pro")
         except:
             print("Error al acceder al modelo desde el programa xd")

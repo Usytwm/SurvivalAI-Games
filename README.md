@@ -26,6 +26,14 @@ make setup
 
 Este comando configurará un entorno virtual y instalará todas las dependencias necesarias listadas en requirements.txt.
 
+### Clave de la API de Gemini
+
+Copia `.env.example` a `.env` y pon tu clave en `API_KEY`. El archivo `.env` está en `.gitignore`: no lo subas al repositorio.
+
+```bash
+cp .env.example .env
+```
+
 ### Ejecutar el proyecto
 
 Para iniciar el juego, simplemente ejecuta el siguiente comando:
